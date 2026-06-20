@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="guide-version" content="2026.06">
+    <title>컨텍스트 엔지니어링 실전 가이드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/base.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4L031NBC3Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4L031NBC3Z');
+    </script>
+</head>
+<body>
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <span class="nav-logo-icon">C</span>
+                <span>Context Engineering</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#what" class="nav-link">정의</a>
+                <a href="#rot" class="nav-link">Context Rot</a>
+                <a href="#claudemd" class="nav-link">CLAUDE.md 실전</a>
+                <a href="#strategies" class="nav-link">3가지 전략</a>
+                <a href="#mistakes" class="nav-link">안티패턴</a>
+            </div>
+            <a href="en/" class="lang-toggle" title="Read in English">EN</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">2026 Practical Guide</div>
+            <h1 class="hero-title">
+                컨텍스트 엔지니어링<br>
+                <span class="hero-gradient">실전 가이드</span>
+            </h1>
+            <p class="hero-subtitle">
+                프롬프트를 잘 쓰는 것에서, 컨텍스트 윈도우를 설계하는 것으로<br>
+                모델에게 무엇을 넣을지가 무엇을 묻는지보다 중요해졌다
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">6</span>
+                    <span class="hero-stat-label">CLAUDE.md 구조 단계</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">3</span>
+                    <span class="hero-stat-label">컨텍스트 관리 전략</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">5</span>
+                    <span class="hero-stat-label">피해야 할 안티패턴</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="#claudemd" class="btn btn-primary">CLAUDE.md 실전 보기</a>
+                <a href="#rot" class="btn btn-secondary">왜 필요한가</a>
+            </div>
+        </div>
+        <div class="hero-scroll"><div class="hero-scroll-line"></div></div>
+    </section>
+
+    <!-- ===== WHAT ===== -->
+    <section class="section" id="what">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Concept</span>
+                <h2 class="section-title">컨텍스트 엔지니어링이란</h2>
+                <p class="section-desc">프롬프트 엔지니어링의 다음 단계 — 한 번의 질문이 아니라 모델이 보는 전체를 설계한다</p>
+            </div>
+
+            <div class="evo-table-wrapper">
+                <table class="evo-table">
+                    <thead>
+                        <tr><th>관점</th><th>프롬프트 엔지니어링</th><th>컨텍스트 엔지니어링</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>대상</td><td>한 번의 질문(prompt)을 다듬는 것</td><td class="evo-highlight">윈도우에 들어가는 <em>전체</em>를 설계하는 것</td></tr>
+                        <tr><td>범위</td><td>지시문·예시·역할</td><td class="evo-highlight">지시문 + 검색 결과 + 도구 출력 + 대화 이력 + 메모리</td></tr>
+                        <tr><td>핵심 질문</td><td>"어떻게 물을까"</td><td class="evo-highlight">"무엇을 넣고, 무엇을 <em>빼고</em>, 언제 비울까"</td></tr>
+                        <tr><td>주된 적</td><td>모호한 지시</td><td class="evo-highlight">과잉 컨텍스트 · context rot</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="insight-box">
+                <strong>에이전트 시대엔 "무엇을 넣는가"가 "어떻게 묻는가"를 압도한다.</strong> 모델은 점점 똑똑해지지만 컨텍스트 윈도우는 유한하고, 그 안에 들어간 정보의 질이 곧 출력의 질이다. 좋은 프롬프트 한 줄보다, 관련 있는 것만 정확히 담고 나머지를 덜어낸 윈도우가 결과를 가른다. 컨텍스트 엔지니어링은 그 윈도우를 설계하는 일이다.
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTEXT ROT ===== -->
+    <section class="section section-dark" id="rot">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Why it matters</span>
+                <h2 class="section-title">Context Rot — 길수록 좋은 게 아니다</h2>
+                <p class="section-desc">토큰을 더 넣을수록 정보 회수 정확도가 떨어지는 현상</p>
+            </div>
+
+            <div class="dx-grid">
+                <div class="dx-card">
+                    <div class="dx-header">
+                        <div class="dx-number">!</div>
+                        <div>
+                            <h3>긴 컨텍스트의 역설</h3>
+                            <div class="dx-subtitle">윈도우가 1M이라고 1M을 채우라는 뜻이 아니다</div>
+                        </div>
+                    </div>
+                    <div class="dx-body">
+                        <p class="dx-why">컨텍스트가 길어질수록 모델이 그 안에서 정확히 필요한 정보를 찾아내는 능력은 <strong>떨어진다</strong>. 중간에 묻힌 정보일수록 더 그렇다(lost in the middle). "혹시 모르니 다 넣자"는 정확도를 깎고 비용·지연만 키운다. 윈도우 용량은 상한이지 목표가 아니다.</p>
+                    </div>
+                </div>
+                <div class="dx-card">
+                    <div class="dx-header">
+                        <div class="dx-number">✓</div>
+                        <div>
+                            <h3>그래서 목표는 "최소 충분 컨텍스트"</h3>
+                            <div class="dx-subtitle">관련 있는 것만, 정확히, 가까이</div>
+                        </div>
+                    </div>
+                    <div class="dx-body">
+                        <p class="dx-why">답에 꼭 필요한 정보를 <strong>충분히</strong> 담되, 그 이상은 덜어낸다. 중요한 지시는 윈도우의 앞이나 끝처럼 모델이 주목하는 위치에 둔다. 신뢰할 수 있는 RAG가 "충분한 컨텍스트인지 판단하고 모르면 기권"하는 것과 같은 원리다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CLAUDE.md ===== -->
+    <section class="section" id="claudemd">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">In Practice</span>
+                <h2 class="section-title">CLAUDE.md / AGENTS.md 실전</h2>
+                <p class="section-desc">에이전트에게 주는 프로젝트 상비 컨텍스트 — 구조가 곧 품질이다</p>
+            </div>
+
+            <div class="insight-box">
+                <strong>AGENTS.md는 사실상 업계 표준이 됐다.</strong> 2026년 기준 주요 코딩 에이전트(Claude Code, Codex CLI, Cursor, Aider, Gemini CLI, Copilot 등)가 프로젝트 루트의 에이전트용 컨텍스트 파일을 네이티브로 읽는다. 도구마다 파일명은 조금씩 다르지만(예: <code>CLAUDE.md</code>), 역할은 같다 — "이 프로젝트를 처음 보는 동료에게 건네는 한 장의 안내서"다.
+            </div>
+
+            <div class="dx-grid">
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">1</div><div><h3>프로젝트 개요</h3><div class="dx-subtitle">무엇을 하는 프로젝트인가, 두세 문장</div></div></div><div class="dx-body"><p class="dx-why">모델이 가장 먼저 맥락을 잡게 한다. 목적·도메인·주요 사용자. 길 필요 없다.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">2</div><div><h3>아키텍처</h3><div class="dx-subtitle">디렉터리 구조와 핵심 모듈의 역할</div></div></div><div class="dx-body"><p class="dx-why">"어디에 무엇이 있는가"를 알려주면 모델이 엉뚱한 파일을 뒤지지 않는다. 전체 트리가 아니라 핵심 경로만.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">3</div><div><h3>컨벤션</h3><div class="dx-subtitle">네이밍·스타일·패턴 규칙</div></div></div><div class="dx-body"><p class="dx-why">"주변 코드처럼 써라"를 명문화한다. 모델이 팀의 관습을 추측하지 않게 한다.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">4</div><div><h3>테스트 전략</h3><div class="dx-subtitle">어떻게 검증하고, 무엇을 먼저 돌리나</div></div></div><div class="dx-body"><p class="dx-why">모델이 자기 코드를 스스로 검증하게 하는 출발점. 테스트 프레임워크·실행 범위·기대치를 적는다.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">5</div><div><h3>명령어 (Commands)</h3><div class="dx-subtitle">빌드·테스트·린트·실행 명령</div></div></div><div class="dx-body"><p class="dx-why"><strong>가장 ROI 높은 항목이다(Anthropic).</strong> 모델이 매번 추측하던 명령을 그대로 적어두면, 빌드·테스트·린트를 알아서 돌리며 자가 검증 루프를 만든다. 여기를 가장 먼저 채워라.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">6</div><div><h3>안티패턴 (Do / Don't)</h3><div class="dx-subtitle">반복적으로 틀리는 것을 미리 막는다</div></div></div><div class="dx-body"><p class="dx-why">모델이 자주 저지르는 실수("이 라이브러리 쓰지 마", "이 디렉터리 건드리지 마")를 명시한다. 사후 교정보다 사전 차단이 싸다.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3 STRATEGIES ===== -->
+    <section class="section section-dark" id="strategies">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Strategies</span>
+                <h2 class="section-title">컨텍스트가 넘칠 때 — 3가지 관리 전략</h2>
+                <p class="section-desc">긴 작업·긴 대화에서 윈도우를 깨끗하게 유지하는 법</p>
+            </div>
+
+            <div class="dx-grid">
+                <div class="dx-card">
+                    <div class="dx-header"><div class="dx-number">A</div><div><h3>Compaction — 압축</h3><div class="dx-subtitle">지나간 대화를 요약으로 갈아끼운다</div></div></div>
+                    <div class="dx-body"><p class="dx-why">대화가 길어지면 오래된 턴을 그대로 두지 말고 <strong>핵심만 요약</strong>해 치환한다. "지금까지 무엇을 결정했고 어디까지 했는가"를 압축본으로 유지하면, 원문 수천 토큰을 수백 토큰으로 줄이면서 맥락은 보존한다. 긴 에이전트 세션의 기본기다.</p></div>
+                </div>
+                <div class="dx-card">
+                    <div class="dx-header"><div class="dx-number">B</div><div><h3>Tool-result clearing — 도구 출력 비우기</h3><div class="dx-subtitle">다 쓴 도구 결과는 윈도우에서 치운다</div></div></div>
+                    <div class="dx-body"><p class="dx-why">검색 결과·파일 덤프·로그처럼 한 번 쓰고 나면 필요 없어지는 도구 출력이 윈도우를 잡아먹는 주범이다. 이미 결론을 뽑아냈다면 <strong>원본 출력은 비우고</strong> 요약만 남긴다. 가장 빠르게 토큰을 회수하는 방법이다.</p></div></div>
+                <div class="dx-card">
+                    <div class="dx-header"><div class="dx-number">C</div><div><h3>Memory — 외부 메모리</h3><div class="dx-subtitle">윈도우 밖에 두고 필요할 때 꺼낸다</div></div></div>
+                    <div class="dx-body"><p class="dx-why">매번 다 들고 다닐 필요가 없는 사실·결정·선호는 <strong>윈도우 바깥의 저장소</strong>(파일·DB·메모리 도구)에 두고, 필요할 때만 검색해 끌어온다. 윈도우는 작업 공간, 메모리는 서랍이다. 긴 호흡의 작업일수록 이 분리가 중요해진다.</p></div></div>
+            </div>
+
+            <div class="insight-box">
+                세 전략의 공통 원리는 하나다 — <strong>윈도우는 "지금 이 순간 필요한 것"만 담는 작업대로 유지하라.</strong> 끝난 것은 압축하고(A), 다 쓴 것은 비우고(B), 나중 것은 밖에 둔다(C).
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section" id="mistakes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Anti-patterns</span>
+                <h2 class="section-title">흔한 안티패턴 5가지</h2>
+                <p class="section-desc">컨텍스트를 망치는 가장 흔한 방법들</p>
+            </div>
+
+            <div class="symptom-grid">
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>3,000줄짜리 monolithic CLAUDE.md</h4></div>
+                    <p>"많이 적을수록 좋겠지"하며 모든 걸 한 파일에 욱여넣는다. 정작 중요한 지시가 묻히고, 매 요청마다 토큰을 태운다.</p>
+                    <div class="symptom-fix">→ 핵심만 간결하게. 상세는 링크·하위 파일로 분리하고, 필요할 때 끌어오게 한다.</div>
+                </div>
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>"혹시 모르니 다 넣기"</h4></div>
+                    <p>관련 있을지 모를 문서를 전부 컨텍스트에 붙인다. context rot로 정확도가 떨어지고 비용만 는다.</p>
+                    <div class="symptom-fix">→ 관련 있는 것만 정확히. 검색·필터로 추려 넣는다.</div>
+                </div>
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>commands 섹션을 비워둔다</h4></div>
+                    <p>가장 ROI 높은 항목을 안 적는다. 모델이 빌드·테스트 명령을 매번 추측하다 틀린다.</p>
+                    <div class="symptom-fix">→ 빌드·테스트·린트·실행 명령을 그대로 적어 자가 검증 루프를 만든다.</div>
+                </div>
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>도구 출력을 영원히 들고 다닌다</h4></div>
+                    <p>한 번 쓴 검색 결과·파일 덤프를 비우지 않아 윈도우가 점점 막힌다.</p>
+                    <div class="symptom-fix">→ 결론을 뽑았으면 원본은 비우고 요약만 남긴다.</div>
+                </div>
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>사람용으로 쓴 문서를 그대로 준다</h4></div>
+                    <p>모델이 읽는다는 걸 잊고, 장식·중복·맥락 없는 약어로 채운다. 모델이 의도를 못 잡는다.</p>
+                    <div class="symptom-fix">→ "처음 보는 동료에게 설명하듯" 명확하게, 모델 관점으로 쓴다.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <span class="nav-logo-icon">C</span>
+                        <span>Context Engineering Guide</span>
+                    </div>
+                    <p>무엇을 묻는지보다 무엇을 넣는지가 중요해졌다. 윈도우는 작업대다 — 깨끗하게 유지하라.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Related</h4>
+                    <ul>
+                        <li><a href="https://desty.github.io/dx-for-ax-guide/" target="_blank">AX 시대를 위한 DX 가이드</a></li>
+                        <li><a href="https://desty.github.io/mcp-guide/" target="_blank">MCP &amp; Tool 설계 가이드</a></li>
+                        <li><a href="https://desty.github.io/rag-guide/" target="_blank">RAG 완전 가이드</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>References</h4>
+                    <ul>
+                        <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank">Anthropic, Effective Context Engineering</a></li>
+                        <li><a href="https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html" target="_blank">Martin Fowler, Context Engineering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="https://desty.github.io/blog/" target="_blank">Blog</a></li>
+                        <li><a href="https://www.linkedin.com/in/desty" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Built by <a href="https://desty.github.io/">desty</a>. Last updated: 2026-06-20.</p>
+                <span class="footer-version">v2026.06</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common/base.js"></script>
+</body>
+</html>

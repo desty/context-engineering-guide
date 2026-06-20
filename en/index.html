@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="guide-version" content="2026.06">
+    <title>Context Engineering — Practical Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../common/base.css">
+    <link rel="stylesheet" href="../style.css">
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4L031NBC3Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4L031NBC3Z');
+    </script>
+</head>
+<body>
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <span class="nav-logo-icon">C</span>
+                <span>Context Engineering</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#what" class="nav-link">Concept</a>
+                <a href="#rot" class="nav-link">Context Rot</a>
+                <a href="#claudemd" class="nav-link">CLAUDE.md</a>
+                <a href="#strategies" class="nav-link">3 Strategies</a>
+                <a href="#mistakes" class="nav-link">Anti-patterns</a>
+            </div>
+            <a href="../" class="lang-toggle" title="한국어로 보기">KO</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">2026 Practical Guide</div>
+            <h1 class="hero-title">
+                Context Engineering<br>
+                <span class="hero-gradient">Practical Guide</span>
+            </h1>
+            <p class="hero-subtitle">
+                From writing good prompts to designing the context window<br>
+                What you put in front of the model now matters more than what you ask it
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">6</span>
+                    <span class="hero-stat-label">CLAUDE.md structure steps</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">3</span>
+                    <span class="hero-stat-label">context management strategies</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">5</span>
+                    <span class="hero-stat-label">anti-patterns to avoid</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="#claudemd" class="btn btn-primary">See CLAUDE.md in practice</a>
+                <a href="#rot" class="btn btn-secondary">Why it matters</a>
+            </div>
+        </div>
+        <div class="hero-scroll"><div class="hero-scroll-line"></div></div>
+    </section>
+
+    <!-- ===== WHAT ===== -->
+    <section class="section" id="what">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Concept</span>
+                <h2 class="section-title">What is context engineering</h2>
+                <p class="section-desc">The next step after prompt engineering — you design not a single question, but everything the model sees</p>
+            </div>
+
+            <div class="evo-table-wrapper">
+                <table class="evo-table">
+                    <thead>
+                        <tr><th>Lens</th><th>Prompt engineering</th><th>Context engineering</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Object</td><td>Polishing a single prompt</td><td class="evo-highlight">Designing <em>everything</em> that goes in the window</td></tr>
+                        <tr><td>Scope</td><td>Instructions, examples, role</td><td class="evo-highlight">Instructions + retrieval + tool output + history + memory</td></tr>
+                        <tr><td>Core question</td><td>"How do I ask?"</td><td class="evo-highlight">"What goes in, what stays <em>out</em>, when do I clear it?"</td></tr>
+                        <tr><td>Main enemy</td><td>Vague instructions</td><td class="evo-highlight">Over-stuffed context · context rot</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="insight-box">
+                <strong>In the agent era, "what you put in" overwhelms "how you ask."</strong> Models keep getting smarter, but the context window is finite, and the quality of what's in it is the quality of the output. A window that holds only what's relevant and sheds the rest beats one clever prompt line. Context engineering is the work of designing that window.
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTEXT ROT ===== -->
+    <section class="section section-dark" id="rot">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Why it matters</span>
+                <h2 class="section-title">Context Rot — longer isn't better</h2>
+                <p class="section-desc">The more tokens you stuff in, the worse the model recalls the information it needs</p>
+            </div>
+
+            <div class="dx-grid">
+                <div class="dx-card">
+                    <div class="dx-header">
+                        <div class="dx-number">!</div>
+                        <div>
+                            <h3>The long-context paradox</h3>
+                            <div class="dx-subtitle">A 1M window doesn't mean fill 1M</div>
+                        </div>
+                    </div>
+                    <div class="dx-body">
+                        <p class="dx-why">As context grows, the model's ability to pull out exactly the information it needs <strong>declines</strong> — especially for facts buried in the middle (lost in the middle). "Throw it all in, just in case" cuts accuracy and only inflates cost and latency. Window capacity is a ceiling, not a target.</p>
+                    </div>
+                </div>
+                <div class="dx-card">
+                    <div class="dx-header">
+                        <div class="dx-number">✓</div>
+                        <div>
+                            <h3>So the goal is "minimal sufficient context"</h3>
+                            <div class="dx-subtitle">Only what's relevant, precisely, and placed where it's seen</div>
+                        </div>
+                    </div>
+                    <div class="dx-body">
+                        <p class="dx-why">Include <strong>enough</strong> of what the answer truly needs, and shed everything beyond that. Put critical instructions where the model attends most — the start or the end of the window. It's the same principle as a trustworthy RAG that "judges whether the context is sufficient and abstains when it isn't."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CLAUDE.md ===== -->
+    <section class="section" id="claudemd">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">In Practice</span>
+                <h2 class="section-title">CLAUDE.md / AGENTS.md in practice</h2>
+                <p class="section-desc">The standing project context you hand an agent — structure is quality</p>
+            </div>
+
+            <div class="insight-box">
+                <strong>AGENTS.md has become a de facto standard.</strong> As of 2026, major coding agents (Claude Code, Codex CLI, Cursor, Aider, Gemini CLI, Copilot, and more) natively read an agent-context file at the project root. The filename varies by tool (e.g. <code>CLAUDE.md</code>), but the role is the same — "a one-page briefing you hand a colleague seeing this project for the first time."
+            </div>
+
+            <div class="dx-grid">
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">1</div><div><h3>Project overview</h3><div class="dx-subtitle">What this project does, in two or three sentences</div></div></div><div class="dx-body"><p class="dx-why">Let the model orient first. Purpose, domain, primary users. It doesn't need to be long.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">2</div><div><h3>Architecture</h3><div class="dx-subtitle">Directory layout and what the key modules do</div></div></div><div class="dx-body"><p class="dx-why">Tell it "where things are" and it won't rummage through the wrong files. Key paths, not the whole tree.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">3</div><div><h3>Conventions</h3><div class="dx-subtitle">Naming, style, pattern rules</div></div></div><div class="dx-body"><p class="dx-why">Codify "write like the surrounding code." Don't make the model guess your team's habits.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">4</div><div><h3>Testing strategy</h3><div class="dx-subtitle">How to verify, and what to run first</div></div></div><div class="dx-body"><p class="dx-why">The starting point for the model verifying its own code. State the framework, the run scope, and expectations.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">5</div><div><h3>Commands</h3><div class="dx-subtitle">Build, test, lint, run commands</div></div></div><div class="dx-body"><p class="dx-why"><strong>The highest-ROI item (Anthropic).</strong> Write down the commands the model used to guess, and it'll run build/test/lint on its own, forming a self-verification loop. Fill this in first.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">6</div><div><h3>Anti-patterns (Do / Don't)</h3><div class="dx-subtitle">Pre-empt the things it gets wrong repeatedly</div></div></div><div class="dx-body"><p class="dx-why">Spell out the model's recurring mistakes ("don't use this library," "don't touch this directory"). Preventing up front is cheaper than correcting after.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3 STRATEGIES ===== -->
+    <section class="section section-dark" id="strategies">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Strategies</span>
+                <h2 class="section-title">When context overflows — 3 management strategies</h2>
+                <p class="section-desc">Keeping the window clean across long tasks and long conversations</p>
+            </div>
+
+            <div class="dx-grid">
+                <div class="dx-card">
+                    <div class="dx-header"><div class="dx-number">A</div><div><h3>Compaction</h3><div class="dx-subtitle">Swap past conversation for a summary</div></div></div>
+                    <div class="dx-body"><p class="dx-why">As a conversation grows, don't keep old turns verbatim — replace them with <strong>a summary of just the essentials</strong>. Keep "what we've decided and how far we've gotten" as a compacted record, and you shrink thousands of tokens to hundreds while preserving context. A staple of long agent sessions.</p></div>
+                </div>
+                <div class="dx-card">
+                    <div class="dx-header"><div class="dx-number">B</div><div><h3>Tool-result clearing</h3><div class="dx-subtitle">Clear tool output once you're done with it</div></div></div>
+                    <div class="dx-body"><p class="dx-why">Search results, file dumps, logs — tool output you use once and no longer need is the main thing eating your window. Once you've extracted the conclusion, <strong>clear the raw output</strong> and keep only the summary. It's the fastest way to reclaim tokens.</p></div></div>
+                <div class="dx-card">
+                    <div class="dx-header"><div class="dx-number">C</div><div><h3>Memory</h3><div class="dx-subtitle">Park it outside the window, fetch when needed</div></div></div>
+                    <div class="dx-body"><p class="dx-why">Facts, decisions, and preferences you don't need to carry every turn belong in <strong>storage outside the window</strong> (a file, DB, or memory tool), fetched only when needed. The window is the workbench; memory is the drawer. The longer the task, the more this separation matters.</p></div></div>
+            </div>
+
+            <div class="insight-box">
+                The three strategies share one principle — <strong>keep the window a workbench that holds only "what's needed right now."</strong> Compact what's finished (A), clear what's spent (B), park what's for later (C).
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section" id="mistakes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Anti-patterns</span>
+                <h2 class="section-title">5 Common Anti-patterns</h2>
+                <p class="section-desc">The most common ways to wreck your context</p>
+            </div>
+
+            <div class="symptom-grid">
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>A 3,000-line monolithic CLAUDE.md</h4></div>
+                    <p>Cramming everything into one file on the theory that "more is better." The instructions that matter get buried, and you burn tokens on every request.</p>
+                    <div class="symptom-fix">→ Keep the core terse. Split detail into links/sub-files and pull it in when needed.</div>
+                </div>
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>"Throw it all in, just in case"</h4></div>
+                    <p>Attaching every doc that might be relevant. Context rot drops accuracy and only raises cost.</p>
+                    <div class="symptom-fix">→ Only what's relevant, precisely. Filter and retrieve before you include.</div>
+                </div>
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>Leaving the commands section empty</h4></div>
+                    <p>Skipping the highest-ROI item. The model keeps guessing build/test commands and gets them wrong.</p>
+                    <div class="symptom-fix">→ Write build/test/lint/run commands verbatim to form a self-verification loop.</div>
+                </div>
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>Carrying tool output forever</h4></div>
+                    <p>Never clearing search results or file dumps you've already used, so the window slowly clogs.</p>
+                    <div class="symptom-fix">→ Once you've drawn the conclusion, clear the raw output and keep the summary.</div>
+                </div>
+                <div class="symptom-card">
+                    <div class="symptom-header"><div class="symptom-icon">!</div><h4>Handing over human-written docs as-is</h4></div>
+                    <p>Forgetting a model reads it, you fill it with decoration, duplication, and context-free acronyms. The model misses the intent.</p>
+                    <div class="symptom-fix">→ Write clearly "as if explaining to a colleague seeing it for the first time," from the model's point of view.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <span class="nav-logo-icon">C</span>
+                        <span>Context Engineering Guide</span>
+                    </div>
+                    <p>What you put in now matters more than what you ask. The window is a workbench — keep it clean.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Related</h4>
+                    <ul>
+                        <li><a href="https://desty.github.io/dx-for-ax-guide/en/" target="_blank">DX for the AX Era Guide</a></li>
+                        <li><a href="https://desty.github.io/mcp-guide/en/" target="_blank">MCP &amp; Tool Design Guide</a></li>
+                        <li><a href="https://desty.github.io/rag-guide/en/" target="_blank">Complete RAG Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>References</h4>
+                    <ul>
+                        <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank">Anthropic, Effective Context Engineering</a></li>
+                        <li><a href="https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html" target="_blank">Martin Fowler, Context Engineering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="https://desty.github.io/blog/" target="_blank">Blog</a></li>
+                        <li><a href="https://www.linkedin.com/in/desty" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Built by <a href="https://desty.github.io/">desty</a>. Last updated: 2026-06-20.</p>
+                <span class="footer-version">v2026.06</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../common/base.js"></script>
+</body>
+</html>
