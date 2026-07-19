@@ -165,7 +165,7 @@
                 <div class="dx-card"><div class="dx-header"><div class="dx-number">2</div><div><h3>Architecture</h3><div class="dx-subtitle">Directory layout and what the key modules do</div></div></div><div class="dx-body"><p class="dx-why">Tell it "where things are" and it won't rummage through the wrong files. Key paths, not the whole tree.</p></div></div>
                 <div class="dx-card"><div class="dx-header"><div class="dx-number">3</div><div><h3>Conventions</h3><div class="dx-subtitle">Naming, style, pattern rules</div></div></div><div class="dx-body"><p class="dx-why">Codify "write like the surrounding code." Don't make the model guess your team's habits.</p></div></div>
                 <div class="dx-card"><div class="dx-header"><div class="dx-number">4</div><div><h3>Testing strategy</h3><div class="dx-subtitle">How to verify, and what to run first</div></div></div><div class="dx-body"><p class="dx-why">The starting point for the model verifying its own code. State the framework, the run scope, and expectations.</p></div></div>
-                <div class="dx-card"><div class="dx-header"><div class="dx-number">5</div><div><h3>Commands</h3><div class="dx-subtitle">Build, test, lint, run commands</div></div></div><div class="dx-body"><p class="dx-why"><strong>The highest-ROI item (Anthropic).</strong> Write down the commands the model used to guess, and it'll run build/test/lint on its own, forming a self-verification loop. Fill this in first.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">5</div><div><h3>Commands</h3><div class="dx-subtitle">Build, test, lint, run commands</div></div></div><div class="dx-body"><p class="dx-why"><strong>A high-priority item to fill early.</strong> Write down the commands the model used to guess, and it can run build, test, and lint itself as a verification loop.</p></div></div>
                 <div class="dx-card"><div class="dx-header"><div class="dx-number">6</div><div><h3>Anti-patterns (Do / Don't)</h3><div class="dx-subtitle">Pre-empt the things it gets wrong repeatedly</div></div></div><div class="dx-body"><p class="dx-why">Spell out the model's recurring mistakes ("don't use this library," "don't touch this directory"). Preventing up front is cheaper than correcting after.</p></div></div>
             </div>
         </div>
@@ -221,7 +221,7 @@
                 </div>
                 <div class="symptom-card">
                     <div class="symptom-header"><div class="symptom-icon">!</div><h4>Leaving the commands section empty</h4></div>
-                    <p>Skipping the highest-ROI item. The model keeps guessing build/test commands and gets them wrong.</p>
+                    <p>Skipping build and test commands. The model keeps guessing them and gets them wrong.</p>
                     <div class="symptom-fix">→ Write build/test/lint/run commands verbatim to form a self-verification loop.</div>
                 </div>
                 <div class="symptom-card">

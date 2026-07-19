@@ -165,7 +165,7 @@
                 <div class="dx-card"><div class="dx-header"><div class="dx-number">2</div><div><h3>아키텍처</h3><div class="dx-subtitle">디렉터리 구조와 핵심 모듈의 역할</div></div></div><div class="dx-body"><p class="dx-why">"어디에 무엇이 있는가"를 알려주면 모델이 엉뚱한 파일을 뒤지지 않는다. 전체 트리가 아니라 핵심 경로만.</p></div></div>
                 <div class="dx-card"><div class="dx-header"><div class="dx-number">3</div><div><h3>컨벤션</h3><div class="dx-subtitle">네이밍·스타일·패턴 규칙</div></div></div><div class="dx-body"><p class="dx-why">"주변 코드처럼 써라"를 명문화한다. 모델이 팀의 관습을 추측하지 않게 한다.</p></div></div>
                 <div class="dx-card"><div class="dx-header"><div class="dx-number">4</div><div><h3>테스트 전략</h3><div class="dx-subtitle">어떻게 검증하고, 무엇을 먼저 돌리나</div></div></div><div class="dx-body"><p class="dx-why">모델이 자기 코드를 스스로 검증하게 하는 출발점. 테스트 프레임워크·실행 범위·기대치를 적는다.</p></div></div>
-                <div class="dx-card"><div class="dx-header"><div class="dx-number">5</div><div><h3>명령어 (Commands)</h3><div class="dx-subtitle">빌드·테스트·린트·실행 명령</div></div></div><div class="dx-body"><p class="dx-why"><strong>가장 ROI 높은 항목이다(Anthropic).</strong> 모델이 매번 추측하던 명령을 그대로 적어두면, 빌드·테스트·린트를 알아서 돌리며 자가 검증 루프를 만든다. 여기를 가장 먼저 채워라.</p></div></div>
+                <div class="dx-card"><div class="dx-header"><div class="dx-number">5</div><div><h3>명령어 (Commands)</h3><div class="dx-subtitle">빌드·테스트·린트·실행 명령</div></div></div><div class="dx-body"><p class="dx-why"><strong>초기에 채울 우선순위가 높은 항목이다.</strong> 모델이 매번 추측하던 명령을 적어두면 빌드·테스트·린트를 직접 돌리며 자가 검증 루프를 만든다.</p></div></div>
                 <div class="dx-card"><div class="dx-header"><div class="dx-number">6</div><div><h3>안티패턴 (Do / Don't)</h3><div class="dx-subtitle">반복적으로 틀리는 것을 미리 막는다</div></div></div><div class="dx-body"><p class="dx-why">모델이 자주 저지르는 실수("이 라이브러리 쓰지 마", "이 디렉터리 건드리지 마")를 명시한다. 사후 교정보다 사전 차단이 싸다.</p></div></div>
             </div>
         </div>
@@ -221,7 +221,7 @@
                 </div>
                 <div class="symptom-card">
                     <div class="symptom-header"><div class="symptom-icon">!</div><h4>commands 섹션을 비워둔다</h4></div>
-                    <p>가장 ROI 높은 항목을 안 적는다. 모델이 빌드·테스트 명령을 매번 추측하다 틀린다.</p>
+                    <p>빌드·테스트 명령을 안 적는다. 모델이 명령을 매번 추측하다 틀린다.</p>
                     <div class="symptom-fix">→ 빌드·테스트·린트·실행 명령을 그대로 적어 자가 검증 루프를 만든다.</div>
                 </div>
                 <div class="symptom-card">
